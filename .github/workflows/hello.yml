@@ -10,3 +10,22 @@ jobs:
         run: echo "Hello from my first workflow"
       - name: Say goodbye
         run: echo "The workflow is done"
+      - name: Build and check
+        run: |
+          mkdir -p dist
+          echo "built" > dist/app.txt
+          cat dist/app.txt
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Move into /var
+        run: cd /var
+      - name: Show the folder
+        run: pwd
+  env:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet
+        env:
+          NAME: Ada
+        run: echo "Hello, $NAME"

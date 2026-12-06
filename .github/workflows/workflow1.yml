@@ -1,0 +1,18 @@
+name: work flow 01
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+      - name: Build the output
+        run: |
+          mkdir -p dist
+          echo "version 1" > dist/app.txt
+      - name: Browse the directory
+        run: tree
+      - name: Check the output
+        run: cat dist/app.txt

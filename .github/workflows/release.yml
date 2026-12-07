@@ -26,4 +26,4 @@ jobs:
         run: echo "Sending the release note"
 
       - name: Runner_OS
-        run: echo "Runner: $env:RUNNER_OS"
+        run: echo "Runner: $RUNNER_OS"

@@ -24,4 +24,4 @@ jobs:
     steps:
       - run: echo "Sending the release note"
       - name: Runner
-        run: 'echo "Runner OS: $RUNNER_OS"'
+        run: echo "Runner $RUNNER_OS"

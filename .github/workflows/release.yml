@@ -16,7 +16,7 @@ jobs:
     needs: [build, test]
     runs-on: ubuntu-latest
     steps:
-      - run: echohh "Deploying the app"
+      - run: echo "Deploying the app"
 
   notify:
     needs: deploy

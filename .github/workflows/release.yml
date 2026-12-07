@@ -13,6 +13,17 @@ jobs:
       - run: echo "Running tests"
 
   deploy:
+    needs: [build, test]
     runs-on: ubuntu-latest
     steps:
       - run: echo "Deploying the app"
+  
+  notify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify
+        run: echo "Sending the release note"
+
+      - name: Runner_OS
+        run: echo "Runner: $env:RUNNER_OS"

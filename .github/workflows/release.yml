@@ -23,4 +23,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Sending the release note"
-      - run: echo "Runner OS:$RUNNER_OS"
+      - name: Runner
+        run: echo "Runner OS: $RUNNER_OS"

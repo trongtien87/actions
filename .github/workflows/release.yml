@@ -24,5 +24,3 @@ jobs:
     steps:
       - name: Notify
         run: echo "Sending the release note"
-      - name: Runner
-        run: echo "Runner: ${{ runner.os }}"

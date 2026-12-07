@@ -22,5 +22,5 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Notify
-        run: echo "Sending the release note"
+      - run: echo "Sending the release note"
+      - run: echo "Hello motor"

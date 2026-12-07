@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Deploying the app"
-  
+
   notify:
     needs: deploy
     runs-on: ubuntu-latest
@@ -25,4 +25,4 @@ jobs:
       - name: Notify
         run: echo "Sending the release note"
       - name: Runner
-        run: echo "Runner: XXX"
+        run: echo "Runner: ${{ runner.os }}"

@@ -26,5 +26,5 @@ jobs:
         run: echo "Sending the release note"
 
       - name: Runner_OS
-        run: echo "Runner: $RUNNER_OS"
+        run: echo "Runner: ${{ runner.os }}"
 

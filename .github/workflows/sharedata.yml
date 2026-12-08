@@ -11,3 +11,15 @@ jobs:
 
       - name: Show version
         run: echo "Building version ${{ steps.version.outputs.number }}"
+
+      - name: Collect log
+        id: log
+        run: |
+          echo "text<<END_OF_LOG" >> "$GITHUB_OUTPUT"
+          echo "first line" >> "$GITHUB_OUTPUT"
+          echo "second line" >> "$GITHUB_OUTPUT"
+          echo "END_OF_LOG" >> "$GITHUB_OUTPUT"
+
+      - name: Show log
+        run: 'echo "Log: ${{ steps.log.outputs.text }}"'
+

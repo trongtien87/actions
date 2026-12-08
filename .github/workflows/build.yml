@@ -1,0 +1,19 @@
+# .github/workflows/build.yml
+name: Build
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: true
+        type: string
+    outputs:
+      message:
+        value: ${{ jobs.build.outputs.message }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      message: ${{ steps.make.outputs.message }}
+    steps:
+      - id: make
+        run: echo "message=Built with Node ${{ inputs.node-version }}" >> "$GITHUB_OUTPUT"

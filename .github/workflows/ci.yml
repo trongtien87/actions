@@ -1,0 +1,18 @@
+# .github/workflows/ci.yml
+name: CI
+on: push
+jobs:
+  build-18:
+    uses: ./.github/workflows/build.yml
+    with:
+      node-version: "18"
+  build-20:
+    uses: ./.github/workflows/build.yml
+    with:
+      node-version: "20"
+  report:
+    needs: [build-18, build-20]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.build-18.outputs.message }}"
+      - run: echo "${{ needs.build-20.outputs.message }}"

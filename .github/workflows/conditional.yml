@@ -14,3 +14,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Deploying the site"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        id: tests
+        run: exit 1
+      - name: Save logs
+        if: failure()
+        run: echo "Saving logs because a step failed"
+      - name: Send message
+        if: always()
+        run: echo "Run finished"
+      - name: Build artifact
+        run: echo "Building artifact"
+

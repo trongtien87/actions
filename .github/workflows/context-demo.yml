@@ -25,5 +25,5 @@ jobs:
     runs-on: ubuntu-lastest
     needs: Job1
     steps:
-      - Name: Read Job1 result
+      - name: Read Job1 result
         run: echo "${{ needs.Job1.outputs.result }}"

@@ -11,3 +11,7 @@ jobs:
           echo "Event: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref_name }}"
           echo "App: ${{ env.APP_NAME }}"
+
+      - name: Deploy to
+        run: echo "Deploying to ${{ env.APP_NAME }}@${{ github.ref_name }}"
+

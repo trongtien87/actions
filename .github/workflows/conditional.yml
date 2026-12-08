@@ -6,8 +6,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "Building the site"
-
+#      - run: echo "Building the site"
+      - run: exit 1
   deploy:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
@@ -29,5 +29,6 @@ jobs:
         if: always()
         run: echo "Run finished"
       - name: Build artifact
+        if: success() && github.ref == 'refs/heads/master'
         run: echo "Building artifact"
 

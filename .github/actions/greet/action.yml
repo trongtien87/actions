@@ -1,0 +1,14 @@
+# .github/actions/greet/action.yml
+name: Greet
+description: Print a greeting
+inputs:
+  name:
+    description: Who to greet
+    required: true
+runs:
+  using: composite
+  steps:
+    - run: echo "Hello, ${{ inputs.name }}!"
+      shell: bash
+    - run: echo "Finished the greeting step"
+      shell: bash

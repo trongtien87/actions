@@ -16,3 +16,11 @@ jobs:
     steps:
       - run: echo "${{ needs.build-18.outputs.message }}"
       - run: echo "${{ needs.build-20.outputs.message }}"
+  
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/greet
+        with:
+          name: TrongTien

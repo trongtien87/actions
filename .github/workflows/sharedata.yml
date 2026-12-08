@@ -3,9 +3,11 @@ on: push
 
 jobs:
   build:
-    - name: Read version
-      id: version
-      run: echo "number=1.4.2" >> "$GITHUB_OUTPUT"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read version
+        id: version
+        run: echo "number=1.4.2" >> "$GITHUB_OUTPUT"
 
-    - name: Show version
-      run: echo "Building version ${{ steps.version.outputs.number }}
+      - name: Show version
+        run: echo "Building version ${{ steps.version.outputs.number }}

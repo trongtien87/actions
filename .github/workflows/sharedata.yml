@@ -10,4 +10,4 @@ jobs:
         run: echo "number=1.4.2" >> "$GITHUB_OUTPUT"
 
       - name: Show version
-        run: echo "Building version ${{ steps.version.outputs.number }}
+        run: echo "Building version ${{ steps.version.outputs.number }}"

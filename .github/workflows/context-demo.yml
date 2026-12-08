@@ -1,0 +1,13 @@
+name: Context demo
+on: push
+env:
+  APP_NAME: shop
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print context values
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "App: ${{ env.APP_NAME }}"

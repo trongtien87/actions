@@ -17,5 +17,7 @@ jobs:
           key: ${{ runner.os }}-npm-${{ hashFiles('nodejs/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-npm-
-      - run: npm ci
+      - name: Install dependencies
+          working-directory: nodejs
+          run: npm ci
       - run: npm test

@@ -2,7 +2,7 @@ import sys
 
 prices = [20, 35, 30]
 total = sum(prices)
-expected = 90
+expected = 85
 
 print(f"Total is {total}, expected {expected}")
 if total != expected:

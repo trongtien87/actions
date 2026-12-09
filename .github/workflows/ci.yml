@@ -1,6 +1,8 @@
 # .github/workflows/ci.yml
 name: CI
-on: push
+on: 
+    push:
+    workflow_dispatch:
 jobs:
   build-18:
     uses: ./.github/workflows/build.yml

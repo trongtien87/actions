@@ -1,0 +1,10 @@
+name: Annotation
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+      - name: Check total
+        run: python pyapp/check_total.py

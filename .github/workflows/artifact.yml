@@ -22,6 +22,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: app-build
-          path: build/
+          path: buildD/
       - name: Read the build output
-        run: cat build/app.txt
+        run: cat buildD/app.txt

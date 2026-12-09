@@ -18,8 +18,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-npm-
       - name: Install dependencies
-          working-directory: nodejs
-          run: npm ci
+        working-directory: nodejs
+        run: npm ci
       - name: Run test
-          working-directory: nodejs
-          run: npm test
+        working-directory: nodejs
+        run: npm test

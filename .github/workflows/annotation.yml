@@ -6,5 +6,6 @@ jobs:
     steps:
       - name: Get code
         uses: actions/checkout@v4
+      - run: echo "::debug::Working directory is $(pwd)"
       - name: Check total
         run: python pyapp/check_total.py

@@ -12,3 +12,6 @@ jobs:
         run: echo "::debug::Working directory is $(pwd)"
       - name: Check total
         run: python pyapp/check_total.py
+      - name: Show files after failure
+        if: failure()
+        run: ls -la

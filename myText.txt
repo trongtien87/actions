@@ -1,1 +1,2 @@
 Hello from myText!
+Add line 2

@@ -18,8 +18,20 @@ on:
         description: Only print the steps
         type: boolean
         default: true
+env:
+  APP_NAME: shop-api
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      TARGET: ${{ inputs.target }}
     steps:
-      - run: echo "Deploying ${{ inputs.version }} to ${{ inputs.target }}"
+      - name: Show settings
+        env:
+          RELEASE: ${{ inputs.version }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          echo "App: $APP_NAME"
+          echo "Target: $TARGET"
+          echo "Release: $RELEASE"
+          echo "Dry run: $DRY_RUN"

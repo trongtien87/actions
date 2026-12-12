@@ -1,0 +1,51 @@
+# .github/dependabot.yml
+version: 2
+updates:
+  # 1. GitHub Actions (workflows & composite/reusable actions)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Asia/Ho_Chi_Minh"
+    groups:
+      actions-updates:
+        patterns:
+          - "*"
+
+  # 2. Docker base images (Dockerfile ở thư mục gốc hoặc thư mục con)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # 3. Python dependencies (requirements.txt / pyproject.toml)
+  - package-ecosystem: "pip"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "python"
+    ignore:
+      # Bỏ qua bản cập nhật major để tránh breaking change bất ngờ
+      - update-types: ["version-update:semver-major"]
+
+  # 4. Node.js / npm dependencies (package.json / package-lock.json)
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # 5. Terraform providers/modules (*.tf)
+  - package-ecosystem: "terraform"
+    directory: "/infra"
+    schedule:
+      interval: "monthly"
